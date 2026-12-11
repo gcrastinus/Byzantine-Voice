@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Chant Sight-Singing Trainer</title>
-  <link rel="stylesheet" href="style.css?v=80" />
+  <link rel="stylesheet" href="style.css?v=20261211-menu" />
   <!-- pdf.js (UMD) — stable vanilla build, no bundler -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 </head>
@@ -27,8 +27,6 @@
              role="region" aria-label="Upload and settings">
           <!-- Filename only (not clickable); shortened in app.js -->
           <div id="file-status" class="file-status-in-menu" aria-live="polite">No PDF loaded</div>
-          <div class="menu-section-title">Account</div>
-          <div data-studium-account></div>
 
           <label class="file-btn file-btn-block btn-primary" title="Open a chant PDF (notes extracted automatically)">
             Upload PDF
@@ -243,6 +241,20 @@
         </div>
       </div>
     </div>
+
+    <!-- + menu (Dec 2026 layout): Studium Institute goes to the dashboard; its arrow opens Sign in or Sign out -->
+    <div id="bv-plus" class="bv-plus">
+      <button type="button" id="bv-plus-btn" class="btn bv-plus-btn" title="Menu" aria-label="Menu"
+              aria-haspopup="true" aria-expanded="false" aria-controls="bv-plus-menu"><span aria-hidden="true">+</span></button>
+      <div id="bv-plus-menu" class="bv-menu" aria-label="Menu" hidden>
+        <div class="si-row">
+          <a class="si-dash" href="https://studiuminstitute.org/dashboard">Studium Institute</a>
+          <button type="button" class="si-tog" id="si-acct-btn" aria-expanded="false" aria-controls="si-acct"
+                  aria-label="Sign in or sign out"><span aria-hidden="true">▾</span></button>
+        </div>
+        <div class="si-list" id="si-acct" hidden><div class="bv-account" data-studium-account></div></div>
+      </div>
+    </div>
   </header>
 
   <div id="mic-error" class="mic-error" hidden role="alert"></div>
@@ -438,7 +450,7 @@
 
   <script src="audio.js?v=10"></script>
   <script src="extractor.js?v=13"></script>
-  <script src="app.js?v=48"></script>
+  <script src="app.js?v=20261211-menu"></script>
   <script src="follow.js?v=70"></script>
   <script src="diagnose.js?v=21"></script>
   <script src="pitch.js?v=13"></script>
@@ -446,6 +458,7 @@
   <script src="range-test-data.js?v=1"></script>
   <script src="range-ui.js?v=8"></script>
   <script src="mobile.js?v=2"></script>
+<script src="plus-menu.js?v=20261211-menu"></script>
 <script src="studium-account.js?v=20261209"></script>
 </body>
 </html>

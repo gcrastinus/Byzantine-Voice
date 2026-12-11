@@ -3683,3 +3683,108 @@ body.compact-toolbar #mobile-tools-mount .mobile-transpose-reset {
     padding-top: calc(0.55rem + env(safe-area-inset-top, 0px)) !important;
   }
 }
+
+/* —— + menu (Dec 2026 layout): Studium Institute row with Sign in / Sign out, at the right end of the bar —— */
+.bv-plus {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+.bv-plus-btn {
+  width: 3.4rem;
+  padding: 0;
+  font-size: 1.9rem;
+  font-weight: 400;
+  line-height: 1;
+}
+.bv-plus-btn.is-open {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.bv-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 45;
+  min-width: min(16rem, calc(100vw - 1.5rem));
+  max-width: calc(100vw - 1.5rem);
+  padding: 0.4rem 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  font-size: 1.1rem;
+  line-height: 1.3;
+  user-select: none;
+}
+.bv-menu .si-row {
+  display: flex;
+  align-items: stretch;
+}
+.bv-menu a,
+.bv-menu button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 2.75rem;
+  margin: 0;
+  padding: 0.55rem 1rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--label);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.bv-menu a:hover,
+.bv-menu button:hover {
+  background: var(--accent-soft);
+  color: var(--label-hi);
+}
+.bv-menu a:focus-visible,
+.bv-menu button:focus-visible,
+.bv-plus-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.bv-menu .si-dash {
+  flex: 1;
+}
+.bv-menu .si-row .si-tog {
+  width: auto;
+  flex: none;
+  justify-content: center;
+  border-left: 1px solid var(--border);
+  color: var(--muted);
+}
+.bv-menu .si-tog span {
+  display: inline-block;
+  transition: transform 0.15s;
+}
+.bv-menu .si-tog[aria-expanded="true"] span {
+  transform: rotate(180deg);
+}
+.bv-menu .si-list {
+  padding: 0 0 0.2rem;
+}
+.bv-menu .bv-account a,
+.bv-menu .bv-account button {
+  padding-left: 2rem;
+  font-weight: 400;
+}
+.bv-menu .bv-account .studium-who,
+.bv-menu .bv-account .studium-sep {
+  display: none;
+}
+.bv-menu .bv-account .studium-line {
+  display: block;
+}
+body.compact-toolbar .bv-plus-btn {
+  width: 3.2rem;
+  min-width: 3.2rem;
+}

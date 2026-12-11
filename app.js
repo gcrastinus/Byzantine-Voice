@@ -2432,8 +2432,11 @@
       toolsW = panelEl.scrollWidth;
       panelEl.classList.remove("tools-panel-measure-row");
     }
+    // The + menu button sits at the right end of the bar, so it needs room too.
+    const plusEl = toolbar.querySelector("#bv-plus");
+    const plusW = plusEl ? plusEl.getBoundingClientRect().width : 0;
     const gap = 12;
-    const needed = filesW + toolsW + gap;
+    const needed = filesW + toolsW + gap + (plusW ? plusW + gap : 0);
     const overflow = needed > barW - 4;
 
     // Also: with wrap allowed, does the bar become two rows tall?
